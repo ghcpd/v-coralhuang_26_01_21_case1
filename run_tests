@@ -1,0 +1,16 @@
+#!/usr/bin/env python
+import pathlib
+import subprocess
+import sys
+
+
+def main() -> int:
+    root = pathlib.Path(__file__).resolve().parent
+    tests_dir = root / "tests"
+    cmd = [sys.executable, "-m", "unittest", "discover", "-s", str(tests_dir)]
+    print("Running:", " ".join(cmd))
+    return subprocess.call(cmd)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
